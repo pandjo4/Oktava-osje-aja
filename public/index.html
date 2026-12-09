@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11131c">
+<title>EMOCIJE — kartaška igra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">✳</span><span>EMOCIJE<small>IGRA KOJA OSJEĆA</small></span></a>
+  <div class="top-actions"><span class="online-dot"></span><span id="connection">Povezivanje…</span><button class="ghost small" id="rulesBtn">Pravila</button></div>
+</header>
+<main>
+<section id="home" class="screen active">
+  <div class="hero">
+    <div class="eyebrow"><span></span> STRATEGIJA • BLEF • EMOCIJE</div>
+    <h1>Svaka karta<br>ima <em>osjećaj.</em></h1>
+    <p class="hero-copy">Složi svoje emocije, pročitaj protivnike i pronađi put do pobjede. Samo pazi — osjećaji se ne mogu uvijek kontrolisati.</p>
+    <div class="home-grid">
+      <article class="panel main-panel">
+        <div class="panel-icon">♧</div><h2>Nova igra</h2><p>Započni solo partiju protiv botova ili otvori privatnu sobu za prijatelje.</p>
+        <label for="playerName">Tvoje ime</label><input id="playerName" maxlength="18" placeholder="Kako da te zovemo?" value="Igrač">
+        <label for="difficulty">Težina botova</label><select id="difficulty"><option value="easy">Lagana — opušteno</option><option value="normal" selected>Srednja — promišljeno</option><option value="hard">Teška — bez milosti</option></select>
+        <div class="button-row"><button class="primary" id="soloBtn">Igraj solo <span>→</span></button><button class="secondary" id="createBtn">Kreiraj lobby</button></div>
+      </article>
+      <article class="panel join-panel">
+        <div class="panel-icon">⌁</div><h2>Pridruži se</h2><p>Imaš kod sobe? Unesi ga i pridruži se prijateljima.</p>
+        <label for="roomCode">Kod sobe</label><input id="roomCode" maxlength="8" placeholder="NPR. A4F29C" class="code-input">
+        <button class="secondary full" id="joinBtn">Uđi u sobu <span>→</span></button>
+        <div class="fineprint">Do 6 igrača • Privatne sobe • Pozivni link</div>
+      </article>
+    </div>
+    <div class="emotion-strip" id="emotionStrip"></div>
+  </div>
+</section>
+
+<section id="lobby" class="screen">
+  <div class="section-head"><div><div class="eyebrow">PRIVATNA SOBA</div><h1>Okupljanje <em>emocija.</em></h1></div><button class="ghost" id="leaveLobby">← Napusti sobu</button></div>
+  <div class="lobby-layout">
+    <article class="panel lobby-main">
+      <div class="room-code-label">KOD SOBE</div><div class="room-code" id="lobbyCode">------</div>
+      <button class="secondary" id="copyInvite">⧉ Kopiraj pozivni link</button>
+      <div class="divider"></div><h2>Igrači <span class="muted" id="playerCount">0/6</span></h2>
+      <div id="lobbyPlayers" class="player-list"></div>
+      <button class="primary full" id="startBtn">Pokreni igru <span>→</span></button>
+      <p class="hint" id="startHint">Čekamo još igrača…</p>
+    </article>
+    <aside class="panel lobby-side"><div class="panel-icon">✦</div><h2>Pravila sobe</h2><ul class="rule-list"><li>2–6 igrača</li><li>7 početnih karata</li><li>Jedan set po potezu</li><li>Najmanje 3 karte za odbacivanje</li><li>Prvi bez karata pobjeđuje</li></ul><div class="callout">Pozovi prijatelje. Svaka partija je drugačija.</div></aside>
+  </div>
+</section>
+
+<section id="game" class="screen">
+  <div class="game-head">
+    <div><div class="eyebrow">PARTIJA U TOKU</div><h1>Sto <em>emocija.</em></h1></div>
+    <div class="game-head-actions"><div class="round-pill">KRUG <b id="roundNum">1</b></div><button class="ghost small" id="copyGameInvite">⧉ Pozovi</button><button class="ghost small" id="leaveGame">Izlaz</button></div>
+  </div>
+  <div id="winnerBanner" class="winner-banner hidden"></div>
+  <div class="game-layout">
+    <section class="table-area">
+      <div class="opponents" id="opponents"></div>
+      <div class="table-center">
+        <div class="deck-stack" id="deckStack"><div class="deck-back"><span>✳</span><small>EMOCIJE</small></div><b id="deckCount">100</b></div>
+        <div class="discard-pile"><div class="empty-discard" id="discardTop">ODBAČENE<br>KARTE</div><small>ODBAČENE</small></div>
+        <div class="turn-status" id="turnStatus">Čeka se potez…</div>
+      </div>
+      <div class="my-seat" id="mySeat"></div>
+    </section>
+    <aside class="side-panel">
+      <div class="side-title">TOK PARTIJE <span class="live-tag">LIVE</span></div>
+      <div class="activity-log" id="activityLog"></div>
+      <div class="side-title deal-title">DOGOVOR <span class="muted">↔</span></div>
+      <div id="dealBox" class="deal-box"><p>Na svom potezu možeš ponuditi razmjenu emocija drugom igraču.</p><button class="secondary full" id="openDeal">Predloži dogovor</button></div>
+      <div class="side-title">RANG-LISTA</div><div id="ranking" class="ranking"></div>
+    </aside>
+  </div>
+  <section class="hand-section">
+    <div class="hand-header"><div><div class="eyebrow">TVOJE KARTE</div><h2>Drži emocije <em>blizu.</em></h2></div><div class="hand-count"><b id="handCount">0</b><small>KARATA</small></div></div>
+    <div class="hand-actions" id="handActions"></div>
+    <div class="hand-cards" id="handCards"></div>
+  </section>
+</section>
+</main>
+
+<div class="modal-backdrop hidden" id="modal">
+ <div class="modal panel"><button class="modal-close" id="closeModal">×</button><div id="modalContent"></div></div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
